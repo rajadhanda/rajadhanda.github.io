@@ -167,6 +167,7 @@
   let focused = false;
   let visible = false;
   let timer = 0;
+  let preloadTimer;
   let request = 0;
   let clearPhotoFade = () => {};
 
@@ -181,34 +182,48 @@
   }
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(preloadTimer);
     carousel.dataset.playing = String(canRun());
     if (!canRun()) return;
+    if (!navigator.connection?.saveData) {
+      preloadTimer = setTimeout(preloadNext, interval - 1200);
+    }
     timer = setTimeout(async () => {
       await selectPhoto(current + 1);
       schedule();
     }, interval);
   }
+  // A failed preview must also stop matching its picture sources.
+  function useOriginal(image) {
+    if (image.dataset.fallbackTried) return false;
+    image.dataset.fallbackTried = "true";
+    image.parentElement.querySelectorAll("source").forEach(source => source.remove());
+    image.src = image.dataset.fallbackSrc;
+    return true;
+  }
+
+  const firstImage = slides[0].querySelector("img");
+  if (firstImage.complete && !firstImage.naturalWidth) useOriginal(firstImage);
+  else firstImage.addEventListener("error", () => useOriginal(firstImage), { once: true });
+
   function imageReady(image) {
     image.loading = "eager";
     if (image.complete && image.naturalWidth) return Promise.resolve(true);
     return new Promise((resolve) => {
       const timeout = setTimeout(() => finish(false), 5000);
-      const finish = (loaded) => {
+      function finish(loaded) {
         clearTimeout(timeout);
         image.removeEventListener("load", loadedHandler);
         image.removeEventListener("error", errorHandler);
         resolve(loaded);
-      };
+      }
       const loadedHandler = () => finish(true);
       const errorHandler = () => {
-        if (image.dataset.fallbackSrc && !image.dataset.fallbackTried) {
-          image.dataset.fallbackTried = "true";
-          image.src = image.dataset.fallbackSrc;
-          image.addEventListener("error", errorHandler, { once: true });
-        } else finish(false);
+        if (!useOriginal(image)) finish(false);
       };
-      image.addEventListener("load", loadedHandler, { once: true });
-      image.addEventListener("error", errorHandler, { once: true });
+      image.addEventListener("load", loadedHandler);
+      image.addEventListener("error", errorHandler);
+      if (image.complete && !image.naturalWidth) errorHandler();
     });
   }
   function preloadNext() {
@@ -268,7 +283,6 @@
     }
     status.setAttribute("aria-live", announce ? "polite" : "off");
     status.textContent = `${current + 1} of ${slides.length}`;
-    preloadNext();
     return true;
   }
   slides.forEach((slide) => {
@@ -364,7 +378,6 @@
     if (swiped && event.target.closest(".carousel-photo")) event.preventDefault();
   });
   status.setAttribute("aria-live", "off");
-  preloadNext();
   schedule();
 
   const notes = document.querySelector(".front-notes");

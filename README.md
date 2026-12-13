@@ -29,9 +29,11 @@ start with autoplay paused.
 `assets/css/edition.css` and `assets/js/edition.js` power the homepage. Existing
 content pages continue to use `assets/css/site.css` and `assets/js/site.js`.
 The carousel covers the complete gallery listed in `photographs/photos.json`.
-Smaller local derivatives live in `assets/images/camera-roll/`; the remaining
-images reuse the gallery’s existing Cloudinary delivery, with original images
-as fallbacks. Original gallery images remain in `photographs/images/`.
+Responsive AVIF and WebP carousel previews and square WebP thumbnails live
+in `assets/images/previews/`. To regenerate them, install sharp 0.34 locally
+(`npm install --no-save --package-lock=false sharp@0.34.5`) and run
+`node scripts/photo-previews.mjs`. This is optional for serving the site.
+Originals remain in `photographs/images/`. The lightbox uses Cloudinary.
 
 ## Article pages
 
