@@ -35,14 +35,12 @@
   </script>
 
   <!-- Type -->
+  <link rel="preload" href="/blog/notes.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
 
   <!-- Shared styles/scripts -->
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
-
-  <!-- Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
   <style>
     /* ── Blog palette overrides (teal/navy on the shared tokens) ── */
@@ -209,6 +207,15 @@
     .note-card:hover .note-footer{opacity:1;}
     .note-footer svg{width:11px; height:11px; flex-shrink:0;}
 
+    /* Keep the subscribe button below the fold while the notes load. */
+    @media (scripting: enabled) {
+      .blog-container.notes-pending{min-height:100vh}
+      .notes-pending .substack-cta{visibility:hidden}
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html{scroll-behavior:smooth}
+    }
+
     /* ── Subscribe CTA ── */
     .substack-cta{display:flex; justify-content:center; margin-top:64px;}
     .substack-btn{
@@ -279,7 +286,7 @@
     <h1>Blog</h1>
     <p class="subtitle">notes and thought experiments</p>
 
-    <div class="blog-container">
+    <div class="blog-container notes-pending">
 
       <!-- Long-form posts -->
       <div class="blog-grid" id="blog-grid">
@@ -323,23 +330,7 @@
   <footer>© 2026 Raja Dhanda – Crafted with care</footer>
 
   <script>
-    // ── Lenis smooth scroll ──
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lenis = null;
-    if (!reducedMotion) {
-      lenis = new Lenis({
-        duration: 1.2,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        smoothWheel: true
-      });
-      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
-      lenis.on('scroll', ({ scroll }) => {
-        document.querySelectorAll('.floating-element').forEach((el, i) => {
-          el.style.transform = `translateY(${scroll * (i + 1) * 0.3}px)`;
-        });
-      });
-    }
 
     // ── Shared helpers ──
     function escHtml(s) {
@@ -435,7 +426,9 @@
     // ── Init ──
     document.addEventListener('DOMContentLoaded', () => {
       attachTilt(document.querySelectorAll('.blog-card'));
-      initNotes();
+      initNotes().finally(() => {
+        document.querySelector('.blog-container').classList.remove('notes-pending');
+      });
     });
   </script>
 </body>

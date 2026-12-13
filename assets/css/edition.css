@@ -297,31 +297,8 @@ h2 {
   padding: 12px 0 0 24px;
   width: 100%;
 }
-.carousel-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-.carousel-heading h2 {
-  font:
-    italic 17px "Crimson Text",
-    Georgia,
-    serif;
-  color: var(--muted);
-}
-.carousel-heading > a {
-  font-size: 13px;
-  color: var(--muted);
-  text-decoration: none;
-}
-.carousel-heading > a:hover {
-  text-decoration: underline;
-}
 .carousel-slides {
-  height: 303px;
+  height: 452px;
   display: block;
   text-align: center;
 }
@@ -356,7 +333,7 @@ h2 {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 225px;
+  max-height: 380px;
   aspect-ratio: auto;
   object-fit: initial;
   border: 0;
@@ -755,25 +732,15 @@ dialog img {
   .photo-carousel {
     padding: 5px 0 0 12px;
   }
-  .carousel-heading {
-    margin-bottom: 10px;
-    gap: 0;
-  }
-  .carousel-heading h2 {
-    font-size: 16px;
-  }
-  .carousel-heading > a {
-    display: none;
-  }
   .carousel-slides {
-    height: 214px;
+    height: 303px;
   }
   .carousel-photo {
     padding: 5px;
     border-width: 1.5px;
   }
   .photo-carousel .carousel-photo img {
-    max-height: 163px;
+    max-height: 245px;
   }
   .carousel-slide figcaption {
     height: 33px;
@@ -1336,11 +1303,9 @@ dialog img {
 .social-handle{position:absolute;top:calc(100% + 9px);left:50%;transform:translate(-50%,-3px);opacity:0;pointer-events:none;white-space:nowrap;padding:3px 7px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:italic 13px/1.2 'Crimson Text',Georgia,serif;border-radius:2px;box-shadow:0 2px 6px #00000008;transition:opacity .15s,transform .15s;z-index:5}
 .socials a:hover,.socials a:focus-visible{z-index:5}.socials a:hover .social-handle,.socials a:focus-visible .social-handle{opacity:1;transform:translate(-50%,0)}
 .footer-interests{display:flex;align-items:center;gap:17px}.footer-interests a{display:grid;place-items:center;width:32px;height:32px;color:var(--muted);text-decoration:none;transition:transform .2s,color .2s}.footer-interests .icon{width:18px;height:18px;fill:currentColor}.footer-interests a:hover,.footer-interests a:focus-visible{color:var(--ink);transform:translateY(-2px)}
-.carousel-heading{justify-content:flex-end}.carousel-heading>a{display:inline-flex;align-items:center;gap:6px;font:italic 14px 'Crimson Text',Georgia,serif}.camera-icon{display:inline-block;width:17px;height:17px}
-.photo-carousel .carousel-photo img{max-height:380px}.carousel-slides{height:452px}
 .front-notes .front-note{min-height:200px}.front-notes .front-note p{font-size:16.5px;line-height:1.45}.front-notes .front-note:nth-child(3n+1){background:#fff0b8}.front-notes .front-note:nth-child(3n+2){background:#e4edcf}.front-notes .front-note:nth-child(3n){background:#f3dcd5}
 [data-theme=midnight] .front-notes .front-note:nth-child(3n+1){background:#d9ca96}[data-theme=midnight] .front-notes .front-note:nth-child(3n+2){background:#c8d2b0}[data-theme=midnight] .front-notes .front-note:nth-child(3n){background:#d7bdb5}
-@media(max-width:700px){.photo-carousel .carousel-photo img{max-height:245px}.carousel-slides{height:303px}.carousel-heading>a{display:inline-flex;font-size:13px}.camera-icon{width:15px;height:15px}.front-notes .front-note p{font-size:16.5px;line-height:1.42}.front-notes .front-note:last-child{grid-column:auto}.front-notes .front-note:last-child:nth-child(odd){grid-column:1/-1}.footer-interests{gap:14px}}
+@media(max-width:700px){.front-notes .front-note p{font-size:16.5px;line-height:1.42}.front-notes .front-note:last-child{grid-column:auto}.front-notes .front-note:last-child:nth-child(odd){grid-column:1/-1}.footer-interests{gap:14px}}
 
 /* A pinboard collected over time, with a quieter notebook beneath it. */
 .edition-lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
