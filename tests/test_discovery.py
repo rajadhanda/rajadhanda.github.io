@@ -74,7 +74,8 @@ class Discovery(unittest.TestCase):
     def test_homepage_profile(self):
         home = self.pages[BASE]
         person = home.graph[0]["mainEntity"]
-        self.assertTrue(home.find("a", href=person["worksFor"]["url"]))
+        self.assertIn(person["worksFor"]["name"], home.graph[0]["description"])
+        self.assertIn(person["jobTitle"], home.graph[0]["description"])
         for work in home.graph:
             if "creator" in work:
                 self.assertEqual(work["creator"]["@id"], person["@id"])

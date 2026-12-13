@@ -922,13 +922,7 @@ dialog img {
 .masthead-person {
   min-width: 0;
 }
-.masthead-bio a {
-  color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
 .masthead-bio {
-  text-wrap: balance;
   font:
     400 17px/1.3 "Crimson Text",
     Georgia,
