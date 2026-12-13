@@ -922,7 +922,13 @@ dialog img {
 .masthead-person {
   min-width: 0;
 }
+.masthead-bio a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 .masthead-bio {
+  text-wrap: balance;
   font:
     400 17px/1.3 "Crimson Text",
     Georgia,
@@ -1139,7 +1145,7 @@ dialog img {
   position: relative;
   display: block;
   flex: none;
-  width: 150px;
+  width: 96px;
   height: 86px;
 }
 .edition .masthead-actions .socials a {
@@ -1148,8 +1154,8 @@ dialog img {
   height: 42px;
   left: 0;
   top: 12px;
-  border: 1.5px solid #efaecb;
-  background: linear-gradient(135deg, #ffd1e7, #ffe6f3);
+  border: 1.5px solid #c9b7e4;
+  background: linear-gradient(135deg, #f0e8ff, #ffe8f0);
   color: #27231f;
   box-shadow: 0 4px 15px #9cc9d126;
   animation: social-float 8s ease-in-out infinite;
@@ -1163,14 +1169,6 @@ dialog img {
 .edition .masthead-actions .socials a:nth-child(2) {
   left: 54px;
   top: 34px;
-  border-color: #c9b7e4;
-  background: linear-gradient(135deg, #f0e8ff, #ffe8f0);
-  animation-duration: 9.5s;
-  animation-delay: -3s;
-}
-.edition .masthead-actions .socials a:nth-child(3) {
-  left: 108px;
-  top: 5px;
   border-color: #a9d5be;
   background: linear-gradient(135deg, #d9f5e5, #ecf7d9);
   animation-duration: 7.5s;
@@ -1242,23 +1240,18 @@ dialog img {
   display: block;
 }
 [data-theme="midnight"] .edition .masthead-actions .socials a {
-  color: #f1d5dc;
-  border-color: #8a6071;
-  background: linear-gradient(135deg, #582d48, #402a3f);
-}
-[data-theme="midnight"] .edition .masthead-actions .socials a:nth-child(2) {
   color: #e5daf5;
   border-color: #77618f;
   background: linear-gradient(135deg, #382e4c, #422e43);
 }
-[data-theme="midnight"] .edition .masthead-actions .socials a:nth-child(3) {
+[data-theme="midnight"] .edition .masthead-actions .socials a:nth-child(2) {
   color: #d8f6e3;
   border-color: #527d65;
   background: linear-gradient(135deg, #234438, #243a30);
 }
 @media (max-width: 700px) {
   .edition .masthead-actions .socials {
-    width: 132px;
+    width: 85px;
     height: 65px;
   }
   .edition .masthead-actions .socials a {
@@ -1270,10 +1263,6 @@ dialog img {
   .edition .masthead-actions .socials a:nth-child(2) {
     left: 47px;
     top: 21px;
-  }
-  .edition .masthead-actions .socials a:nth-child(3) {
-    left: 94px;
-    top: 3px;
   }
   .edition .mode {
     width: 29px;
@@ -1475,12 +1464,6 @@ dialog img {
   .edition.edition-entering .masthead-actions .socials a:nth-child(2) {
     --bubble-delay: 100ms;
   }
-
-  .edition.edition-entering .masthead-actions .socials a:nth-child(3) {
-    --bubble-delay: 200ms;
-  }
-
-
 
   @keyframes bubble-arrive {
     from {

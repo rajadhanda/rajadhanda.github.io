@@ -71,6 +71,18 @@ class Discovery(unittest.TestCase):
                 self.assertEqual(page.find("meta", name="description")[0]["content"],
                                  page.graph[0]["description"])
 
+    def test_homepage_profile(self):
+        home = self.pages[BASE]
+        person = home.graph[0]["mainEntity"]
+        self.assertTrue(home.find("a", href=person["worksFor"]["url"]))
+        for work in home.graph:
+            if "creator" in work:
+                self.assertEqual(work["creator"]["@id"], person["@id"])
+                self.assertTrue(home.find("a", href=work["url"]))
+        projects = self.pages[BASE + "projects/"].graph[0]
+        self.assertEqual(projects["mainEntity"]["creator"]["@id"], person["@id"])
+        self.assertIn(projects["mainEntity"]["@id"], [node["@id"] for node in home.graph if "@id" in node])
+
     def test_x_profile_and_card_attribution(self):
         home = self.pages[BASE]
         profile = "https://x.com/rajadhanda1"
