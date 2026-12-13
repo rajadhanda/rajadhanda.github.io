@@ -16,9 +16,6 @@
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer"/>
 
-  <!-- Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-
   <!-- Prism.js for syntax highlighting -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
@@ -232,10 +229,11 @@
       .share-buttons{bottom:20px; right:20px}
     }
   </style>
+  <script src="/assets/js/article.js" defer></script>
 </head>
 <body>
   <!-- Reading Progress -->
-  <div class="reading-progress" id="readingProgress"></div>
+  <div class="reading-progress" id="readingProgress" data-horizontal></div>
 
   <!-- Navigation -->
   <a href="/blog/" class="nav-back" aria-label="Back to blog">
@@ -267,7 +265,7 @@
 
       <p>I've been reflecting lately on how the tools we create don't just serve us; they actively shape our behavior, our thought patterns, and our relationships with others. This isn't a new idea, but it's one that becomes more profound the longer you spend building things.</p>
 
-      <h2>The Weight of Design Decisions</h2>
+      <h2 id="the-weight-of-design-decisions">The Weight of Design Decisions</h2>
 
       <p>Consider the humble button. A simple clickable element, right? But think about all the decisions that go into its design:</p>
 
@@ -284,7 +282,7 @@
         "The best designs are invisible. They don't get in the way of what you're trying to do—they make it feel effortless."
       </blockquote>
 
-      <h2>Code as Communication</h2>
+      <h2 id="code-as-communication">Code as Communication</h2>
 
       <p>When we write code, we're not just instructing a computer. We're also communicating with future developers (including ourselves), documenting our thought process, and creating a foundation for future work.</p>
 
@@ -305,13 +303,13 @@ function calculateTotalPrice(basePrice, taxRate, shippingCost) {
 
       <p>The second version doesn't just work—it tells a story. It communicates the business logic, makes the calculation transparent, and invites future developers to understand and extend the functionality.</p>
 
-      <h2>Building for Humans</h2>
+      <h2 id="building-for-humans">Building for Humans</h2>
 
       <p>This is where the real magic happens. When we build with intention, we're not just solving technical problems—we're creating experiences that help people achieve their goals, express their creativity, and connect with others.</p>
 
       <p>Every micro-interaction, every loading state, every error message is an opportunity to show care and attention. A well-crafted loading animation can turn a moment of waiting into a moment of anticipation. A thoughtful error message can transform frustration into understanding.</p>
 
-      <h2>The Ripple Effect</h2>
+      <h2 id="the-ripple-effect">The Ripple Effect</h2>
 
       <p>When we build with intention, the effects ripple outward. A well-designed tool doesn't just serve its immediate purpose—it influences how people approach similar problems, how they think about technology, and how they interact with the digital world.</p>
 
@@ -346,110 +344,5 @@ function calculateTotalPrice(basePrice, taxRate, shippingCost) {
       <i class="fa-solid fa-link"></i>
     </a>
   </div>
-
-  <script>
-    // Reading progress
-    function updateReadingProgress() {
-      const article = document.querySelector('.article-content');
-      const progress = document.getElementById('readingProgress');
-      
-      if (!article || !progress) return;
-      
-      const articleTop = article.offsetTop;
-      const articleHeight = article.offsetHeight;
-      const windowHeight = window.innerHeight;
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      
-      // Calculate scroll progress: how much of the article has been scrolled through
-      // Start at 0% when article top reaches viewport top
-      // Reach 100% when article bottom reaches viewport top
-      const scrollableHeight = articleHeight - windowHeight;
-      const scrolled = Math.max(0, scrollTop - articleTop);
-      const progressPercent = scrollableHeight > 0 
-        ? Math.min(100, Math.max(0, (scrolled / scrollableHeight) * 100))
-        : 0;
-      
-      progress.style.width = progressPercent + '%';
-    }
-
-    // TOC and Share buttons visibility
-    function updateSidebarVisibility() {
-      const toc = document.getElementById('toc');
-      const shareButtons = document.getElementById('shareButtons');
-      const article = document.querySelector('.article-content');
-      const articleTop = article.offsetTop;
-      const scrollTop = window.pageYOffset;
-      
-      if (scrollTop > articleTop - 200) {
-        toc.classList.add('visible');
-        shareButtons.classList.add('visible');
-      } else {
-        toc.classList.remove('visible');
-        shareButtons.classList.remove('visible');
-      }
-    }
-
-    // TOC active section highlighting
-    function updateActiveTocSection() {
-      const sections = document.querySelectorAll('.article-content h2');
-      const tocLinks = document.querySelectorAll('.toc a');
-      
-      let activeSection = '';
-      sections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= 100) {
-          activeSection = section.id;
-        }
-      });
-      
-      tocLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + activeSection) {
-          link.classList.add('active');
-        }
-      });
-    }
-
-    // Smooth scroll for TOC links
-    document.querySelectorAll('.toc a').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').substring(1);
-        const targetElement = document.getElementById(targetId);
-        if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-
-    // Event listeners
-    window.addEventListener('scroll', () => {
-      updateReadingProgress();
-      updateSidebarVisibility();
-      updateActiveTocSection();
-    });
-
-    // Copy link functionality
-    document.querySelector('.share-btn[aria-label="Copy link"]').addEventListener('click', (e) => {
-      e.preventDefault();
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = e.target.closest('.share-btn');
-        const originalIcon = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-check"></i>';
-        setTimeout(() => {
-          btn.innerHTML = originalIcon;
-        }, 2000);
-      });
-    });
-
-    // Add IDs to headings for TOC
-    document.querySelectorAll('.article-content h2').forEach((heading, index) => {
-      const id = heading.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      heading.id = id;
-    });
-
-    // Smooth scroll behavior
-    document.documentElement.style.scrollBehavior = 'smooth';
-  </script>
 </body>
 </html>

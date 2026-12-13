@@ -6,31 +6,29 @@
 
 // Theme toggle (persisted to localStorage)
 (function () {
-  const btn = document.getElementById("themeToggle");
-  if (!btn) return;
-  const html = document.documentElement;
-  const syncButton = () => {
-    const dark = html.getAttribute("data-theme") === "midnight";
-    btn.setAttribute("aria-pressed", String(dark));
-    btn.setAttribute(
-      "aria-label",
-      dark ? "Switch to Daylight mode" : "Switch to Midnight mode",
-    );
-  };
+  const button = document.getElementById("themeToggle");
+  if (!button) return;
+
+  const root = document.documentElement;
+  function syncButton() {
+    const midnight = root.dataset.theme === "midnight";
+    const label = `Switch to ${midnight ? "Daylight" : "Midnight"} mode`;
+    button.setAttribute("aria-pressed", String(midnight));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
   syncButton();
-  btn.addEventListener("click", () => {
-    if (html.getAttribute("data-theme") === "midnight") {
-      html.removeAttribute("data-theme");
-      try {
-        localStorage.setItem("theme", "light");
-      } catch (_) {}
-    } else {
-      html.setAttribute("data-theme", "midnight");
-      try {
-        localStorage.setItem("theme", "midnight");
-      } catch (_) {}
-    }
+  button.addEventListener("click", () => {
+    const midnight = root.dataset.theme !== "midnight";
+    if (midnight) root.dataset.theme = "midnight";
+    else delete root.dataset.theme;
     syncButton();
+    try {
+      localStorage.setItem("theme", midnight ? "midnight" : "light");
+    } catch {
+      // The toggle still works when storage is unavailable.
+    }
   });
 })();
 

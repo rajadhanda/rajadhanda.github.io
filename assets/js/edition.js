@@ -1,11 +1,11 @@
 (() => {
   const mastheadName = document.querySelector("[data-type-masthead]");
-  const introMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let introFinished;
   const introReady = new Promise((resolve) => { introFinished = resolve; });
 
-  if (mastheadName && !introMotion.matches && !document.hidden) {
+  if (mastheadName && !reducedMotion.matches && !document.hidden) {
     const name = mastheadName.textContent.trim();
     const letters = Array.from(name);
     const typedName = document.createElement("span");
@@ -21,7 +21,7 @@
       clearTimeout(timer);
       typedName.remove();
       mastheadName.classList.remove("is-typing");
-      introMotion.removeEventListener("change", finishTyping);
+      reducedMotion.removeEventListener("change", finishTyping);
       document.removeEventListener("visibilitychange", finishTyping);
       document.removeEventListener("focusin", finishTyping);
       document.body.classList.remove("edition-intro-pending");
@@ -33,7 +33,7 @@
       document.body.classList.add("edition-entering");
       const lead = document.querySelector(".edition-lead");
       lead.addEventListener("animationend", finishIntro, { once: true });
-      introMotion.addEventListener("change", finishIntro, { once: true });
+      reducedMotion.addEventListener("change", finishIntro, { once: true });
       document.addEventListener("visibilitychange", finishIntro, { once: true });
       document.addEventListener("focusin", finishIntro, { once: true });
       timer = setTimeout(finishIntro, 1050);
@@ -42,7 +42,7 @@
         clearTimeout(timer);
         document.body.classList.remove("edition-entering");
         lead.removeEventListener("animationend", finishIntro);
-        introMotion.removeEventListener("change", finishIntro);
+        reducedMotion.removeEventListener("change", finishIntro);
         document.removeEventListener("visibilitychange", finishIntro);
         document.removeEventListener("focusin", finishIntro);
         introFinished();
@@ -60,7 +60,7 @@
       timer = setTimeout(typeNext, 62 + pause + Math.random() * 35);
     }
 
-    introMotion.addEventListener("change", finishTyping);
+    reducedMotion.addEventListener("change", finishTyping);
     document.addEventListener("visibilitychange", finishTyping);
     document.addEventListener("focusin", finishTyping);
     timer = setTimeout(typeNext, 110);
@@ -103,30 +103,9 @@
     });
   }
 
-  const mode = document.querySelector(".mode");
-  const syncMode = () => {
-    const midnight = document.documentElement.dataset.theme === "midnight";
-    mode.setAttribute("aria-pressed", String(midnight));
-    mode.setAttribute(
-      "aria-label",
-      `Switch to ${midnight ? "Daylight" : "Midnight"} mode`,
-    );
-    mode.title = mode.getAttribute("aria-label");
-  };
-  mode.addEventListener("click", () => {
-    const midnight = document.documentElement.dataset.theme !== "midnight";
-    document.documentElement.dataset.theme = midnight ? "midnight" : "daylight";
-    try {
-      localStorage.setItem("theme", midnight ? "midnight" : "light");
-    } catch (_) {}
-    syncMode();
-  });
-  syncMode();
-
   // A little curiosity: the EyesOff pupils follow the pointer, then return to idle.
   const eyeMark = document.querySelector(".eyesoff-mark");
   const pupils = eyeMark.querySelector(".eo-pupils");
-  const pointerMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let eyeFrame = 0;
   let eyeIdle = 0;
   let eyePointer = null;
@@ -137,7 +116,7 @@
   document.addEventListener(
     "pointermove",
     (event) => {
-      if (event.pointerType === "touch" || pointerMotion.matches) return;
+      if (event.pointerType === "touch" || reducedMotion.matches) return;
       eyePointer = { x: event.clientX, y: event.clientY };
       clearTimeout(eyeIdle);
       if (!eyeFrame)
@@ -159,10 +138,10 @@
     },
     { passive: true },
   );
-  pointerMotion.addEventListener("change", resetEyes);
+  reducedMotion.addEventListener("change", resetEyes);
   document.querySelectorAll(".socials a").forEach((link) => {
     link.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch" || pointerMotion.matches) return;
+      if (event.pointerType === "touch" || reducedMotion.matches) return;
       const rect = link.getBoundingClientRect();
       link.style.setProperty(
         "--bubble-x",
@@ -182,7 +161,6 @@
   const carousel = document.querySelector(".photo-carousel");
   const slides = [...carousel.querySelectorAll(".carousel-slide")];
   const status = carousel.querySelector(".carousel-status");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const interval = 6000;
   let current = 0;
   let hovering = false;
@@ -464,12 +442,12 @@
     }
   }
   const notesReady = refreshNotes();
-  if (mastheadName && !introMotion.matches && Element.prototype.animate) {
+  if (mastheadName && !reducedMotion.matches && Element.prototype.animate) {
     Promise.all([introReady, notesReady]).then(() => {
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        if (introMotion.matches || notes.contains(document.activeElement)) return;
+        if (reducedMotion.matches || notes.contains(document.activeElement)) return;
         const cards = [...notes.querySelectorAll(".front-note")];
         const animations = cards.map((card, i) => card.animate([
           { opacity: 0, translate: "0 -11px", scale: "0.97" },
@@ -478,14 +456,14 @@
         ], { duration: 310, delay: i * 105, fill: "backwards", easing: "ease-out" }));
         function unbind() {
           notes.removeEventListener("focusin", skipPinning);
-          introMotion.removeEventListener("change", skipPinning);
+          reducedMotion.removeEventListener("change", skipPinning);
         }
         function skipPinning() {
           animations.forEach((animation) => animation.cancel());
           unbind();
         }
         notes.addEventListener("focusin", skipPinning);
-        introMotion.addEventListener("change", skipPinning);
+        reducedMotion.addEventListener("change", skipPinning);
         Promise.allSettled(animations.map((animation) => animation.finished)).then(unbind);
       }, { rootMargin: "0px 0px 45px" });
       observer.observe(notes);

@@ -33,6 +33,17 @@ Smaller local derivatives live in `assets/images/camera-roll/`; the remaining
 images reuse the gallery’s existing Cloudinary delivery, with original images
 as fallbacks. Original gallery images remain in `photographs/images/`.
 
+## Article pages
+
+The homepage and content pages use `assets/js/site.js` for the theme button.
+Keep the small theme initializer inline so the saved theme applies before paint.
+
+The two published articles share `assets/css/article.css`. All three article
+pages use `assets/js/article.js` for reading progress and optional controls.
+Use `data-start-at-top` on the progress bar to count the article header and
+`data-horizontal` for the sample post’s horizontal bar. Table of contents
+links should match the IDs on the article’s headings.
+
 ## Substack notes
 
 The homepage and blog read `/blog/notes.json`. The six newest valid notes appear
@@ -47,8 +58,8 @@ differs. The workflow can also be run manually from GitHub Actions.
 ## Validation
 
 ```sh
-node --check assets/js/edition.js
-node --check assets/js/site.js
+for file in assets/js/*.js; do node --check "$file" || exit 1; done
+python3 -m unittest discover -s tests
 git diff --check
 ```
 

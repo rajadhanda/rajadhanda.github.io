@@ -20,19 +20,17 @@
   <!-- Theme Script (inline to prevent FOUC) -->
   <style id="theme-init">.theme-loading,.theme-loading *{transition:none!important}</style>
   <script>
-    (function(){
-      document.documentElement.classList.add('theme-loading');
-      const savedTheme = localStorage.getItem('theme') || 'light';
-      if (savedTheme === 'midnight') {
-        document.documentElement.setAttribute('data-theme', 'midnight');
-      }
-      document.documentElement.style.backgroundColor = savedTheme === 'midnight' ? '#0a0e27' : '#FFF8F0';
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          document.documentElement.classList.remove('theme-loading');
-          document.documentElement.style.backgroundColor = '';
-        });
-      });
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("theme-loading");
+      try {
+        if (localStorage.getItem("theme") === "midnight") root.dataset.theme = "midnight";
+      } catch {}
+      root.style.backgroundColor = root.dataset.theme === "midnight" ? "#0a0e27" : "#FFF8F0";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.classList.remove("theme-loading");
+        root.style.backgroundColor = "";
+      }));
     })();
   </script>
 
