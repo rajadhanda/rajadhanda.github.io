@@ -1481,13 +1481,12 @@ dialog img {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .edition-intro-pending :is(.masthead-bio, .masthead-dateline, .edition-lead, .substack-section, .notebook-below, .edition-footer, .edition-colophon),
   .edition-intro-pending .masthead-actions .socials a {
     opacity: 0;
   }
 
   .edition.edition-entering .masthead-actions .socials a {
-    animation: bubble-arrive 280ms ease-out var(--bubble-delay, 0ms) both;
+    animation: bubble-arrive 280ms ease-out var(--bubble-delay, 0ms) backwards;
   }
 
   .edition.edition-entering .masthead-actions .socials a:nth-child(2) {
@@ -1502,10 +1501,6 @@ dialog img {
     --bubble-delay: 300ms;
   }
 
-  .edition-entering :is(.masthead-bio, .masthead-dateline, .edition-lead, .substack-section, .notebook-below, .edition-footer, .edition-colophon) {
-    animation: edition-arrive 350ms ease-out 580ms both;
-  }
-
   @keyframes bubble-arrive {
     from {
       opacity: 0;
@@ -1518,10 +1513,6 @@ dialog img {
     }
   }
 
-  @keyframes edition-arrive {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -26,44 +26,25 @@
       document.removeEventListener("focusin", finishTyping);
       document.body.classList.remove("edition-intro-pending");
 
-      if (event) {
-        introFinished();
-        return;
-      }
-      document.body.classList.add("edition-entering");
-      const lead = document.querySelector(".edition-lead");
-      lead.addEventListener("animationend", finishIntro, { once: true });
-      reducedMotion.addEventListener("change", finishIntro, { once: true });
-      document.addEventListener("visibilitychange", finishIntro, { once: true });
-      document.addEventListener("focusin", finishIntro, { once: true });
-      timer = setTimeout(finishIntro, 1050);
-
-      function finishIntro() {
-        clearTimeout(timer);
-        document.body.classList.remove("edition-entering");
-        lead.removeEventListener("animationend", finishIntro);
-        reducedMotion.removeEventListener("change", finishIntro);
-        document.removeEventListener("visibilitychange", finishIntro);
-        document.removeEventListener("focusin", finishIntro);
-        introFinished();
-      }
+      if (!event) document.body.classList.add("edition-entering");
+      introFinished();
     }
 
     function typeNext() {
       index += 1;
       typedName.textContent = letters.slice(0, index).join("");
       if (index === letters.length) {
-        timer = setTimeout(finishTyping, 160);
+        timer = setTimeout(finishTyping, 80);
         return;
       }
       const pause = letters[index - 1] === " " ? 100 : 0;
-      timer = setTimeout(typeNext, 62 + pause + Math.random() * 35);
+      timer = setTimeout(typeNext, 48 + pause + Math.random() * 20);
     }
 
     reducedMotion.addEventListener("change", finishTyping);
     document.addEventListener("visibilitychange", finishTyping);
     document.addEventListener("focusin", finishTyping);
-    timer = setTimeout(typeNext, 110);
+    timer = setTimeout(typeNext, 45);
   } else {
     introFinished();
   }
@@ -463,9 +444,9 @@
         if (reducedMotion.matches || notes.contains(document.activeElement)) return;
         const cards = [...notes.querySelectorAll(".front-note")];
         const animations = cards.map((card, i) => card.animate([
-          { opacity: 0, translate: "0 -11px", scale: "0.97" },
-          { opacity: 1, translate: "0 2px", scale: "1", offset: 0.8 },
-          { opacity: 1, translate: "0 0", scale: "1" },
+          { translate: "0 -6px", scale: "0.98" },
+          { translate: "0 2px", scale: "1", offset: 0.8 },
+          { translate: "0 0", scale: "1" },
         ], { duration: 310, delay: i * 105, fill: "backwards", easing: "ease-out" }));
         function unbind() {
           notes.removeEventListener("focusin", skipPinning);
