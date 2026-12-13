@@ -233,7 +233,6 @@
   .article-content{padding:32px}
   .article-header h1{padding-top:66px; font-size:clamp(1.4rem,5vw,2rem)} /* Button: 20px top + 46px height = 66px */
   .nav-back{top:28px; left:20px; width:46px; height:46px}
-  .theme-toggle{top:28px; right:20px; width:46px; height:46px}
 }
 
 @media (max-width:560px){
@@ -245,7 +244,6 @@
   .article-container{padding:75px 16px 40px}
   .article-header h1{font-size:1.5rem; padding-top:58px} /* Button: 16px top + 42px height = 58px */
   .nav-back{top:28px; left:16px; width:42px; height:42px}
-  .theme-toggle{top:28px; right:16px; width:42px; height:42px}
 }
 
 /* Reading Progress - Elegant Side Indicator */

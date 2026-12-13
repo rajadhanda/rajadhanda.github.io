@@ -1,0 +1,48 @@
+/* Match the masthead icons while keeping a generous tap target. */
+.blog-mode {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.blog-mode svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.25s;
+}
+
+.blog-mode .mode-sun,
+[data-theme="midnight"] .blog-mode .mode-moon {
+  display: none;
+}
+
+[data-theme="midnight"] .blog-mode .mode-sun {
+  display: block;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .blog-mode:hover svg { transform: rotate(-12deg); }
+}
+
+/* Keep the transparent control clear of article text while scrolling. */
+@media (max-width: 1150px) {
+  .blog-mode { position: absolute; }
+}
+
+@media (max-width: 768px) {
+  .blog-mode { right: 20px; width: 46px; height: 46px; }
+}
+
+@media (max-width: 480px) {
+  .blog-mode { right: 16px; width: 44px; height: 44px; }
+}
