@@ -19,7 +19,7 @@
   
   <!-- Theme Script (inline to prevent FOUC) -->
   <style id="theme-init">.theme-loading,.theme-loading *{transition:none!important}</style>
-  <script>
+  <script data-cfasync="false">
     (() => {
       const root = document.documentElement;
       root.classList.add("theme-loading");
@@ -38,7 +38,7 @@
 
   <!-- Shared styles/scripts -->
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/site.js" defer></script>
+  <script data-cfasync="false" src="/assets/js/site.js?v=shared-theme" defer></script>
   <style>
 
 
@@ -487,7 +487,7 @@
   </main>
   <footer>© 2026 Raja Dhanda – Crafted with care</footer>
 
-  <script>
+  <script data-cfasync="false">
     // Touch support for photo captions
     (function(){
       const photoItems = document.querySelectorAll('.photo-item');
