@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Writing by Raja Dhanda</title>
+  <id>https://rajadhanda.me/blog/</id>
+  <link rel="self" href="https://rajadhanda.me/feed.xml"/>
+  <link href="https://rajadhanda.me/blog/"/>
+  <author><name>Raja Dhanda</name><uri>https://rajadhanda.me/</uri></author>
+  <updated>2026-12-13T00:00:00Z</updated>
+  <entry>
+    <title>This website was vibe coded</title>
+    <id>https://rajadhanda.me/blog/this-website-was-vibe-coded.html</id>
+    <link href="https://rajadhanda.me/blog/this-website-was-vibe-coded.html"/>
+    <published>2025-11-23T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Raja Dhanda shares how he used Cursor to build this site, where generated code went wrong and how to review AI-assisted work.</summary>
+  </entry>
+  <entry>
+    <title>Quantum Computing might have just made money?</title>
+    <id>https://rajadhanda.me/blog/quantum-computing-hsbc-ibm.html</id>
+    <link href="https://rajadhanda.me/blog/quantum-computing-hsbc-ibm.html"/>
+    <published>2025-10-04T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Raja Dhanda examines how HSBC and IBM tested quantum computing for bond trading and why better predictions in a backtest do not establish live trading profits.</summary>
+  </entry>
+</feed>

@@ -24,3 +24,16 @@ for (const file of await readdir(originals)) {
     await preview.webp({ quality: 83 }).toFile(`${name}-${size}.webp`);
   }
 }
+
+// Small display sizes for the masthead, opening slide and article illustrations.
+await sharp("assets/images/profile.webp").resize(180).webp({ quality: 88 })
+  .toFile("assets/images/profile-180.webp");
+await sharp("photographs/images/IMG_4887.jpeg").rotate()
+  .resize(400, 400, { fit: "inside" }).avif({ quality: 60 })
+  .toFile(`${output}/IMG_4887-400.avif`);
+for (const [source, name] of [["HSBC_logo_(2018).svg.png", "hsbc"], ["IBM_logo.svg.png", "ibm"]]) {
+  await sharp(`assets/images/${source}`).resize({ height: 96 }).png({ palette: true })
+    .toFile(`assets/images/${name}-96.png`);
+}
+await sharp("blog/vibe-coded.webp").resize(540).webp({ quality: 85 })
+  .toFile("blog/vibe-coded-540.webp");

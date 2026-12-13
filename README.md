@@ -69,3 +69,18 @@ Check desktop and mobile layouts, Daylight/Midnight switching, carousel controls
 photo navigation and keyboard focus, and the Substack links before publishing.
 
 © 2026 Raja Dhanda. All rights reserved.
+
+## Search and publication
+
+Public pages have canonical URLs and JSON-LD in their HTML. When publishing
+an article, add its link to the blog, update the Blog schema, add an Atom
+entry in `feed.xml` and include its canonical URL in `sitemap.xml`. Link its
+byline to the author profile on the homepage. The Paddock and sample article
+are public by URL and marked noindex. This does not restrict access.
+
+Cloudflare manages crawler policy. The repository's `robots.txt` adds the
+sitemap location. Search access does not imply permission to train models.
+
+The Site quality workflow runs mobile Lighthouse on pull requests and
+main updates other than notes-only refreshes. JSON reports are kept for
+seven days. Intentional noindex pages skip only the SEO score threshold.

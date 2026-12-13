@@ -1,7 +1,7 @@
 :root {
   --bg: #fff8f0;
   --ink: #27231f;
-  --muted: #766d63;
+  --muted: #61594f;
   --line: #d8cfc2;
   --paper: #fffdf8;
   --accent: #8a4436;
@@ -450,7 +450,7 @@ h2 {
     italic 12px "Crimson Text",
     Georgia,
     serif;
-  color: #76694b;
+  color: #574b33;
   margin-bottom: 13px;
 }
 .front-notes .front-note p {
@@ -517,6 +517,16 @@ h2 {
   font-size: 13px;
   color: var(--muted);
   margin-top: 8px;
+}
+.site-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.site-links a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 .edition-footer {
   display: flex;

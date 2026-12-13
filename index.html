@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="/assets/css/fonts.css">
-    <link rel="stylesheet" href="/assets/css/edition.css?v=previews" />
+    <link rel="stylesheet" href="/assets/css/edition.css?v=nav" />
     <script data-cfasync="false">
       try {
         if (localStorage.getItem("theme") === "midnight")
@@ -13,11 +13,59 @@
     </script>
     <script data-cfasync="false" src="/assets/js/site.js?v=shared-theme" defer></script>
     <script data-cfasync="false" src="/assets/js/edition.js?v=previews" defer></script>
-    <title>Raja Dhanda</title>
-    <meta
-      name="description"
-      content="Technology optimist working in AI infrastructure. Projects, photographs and notes from Substack."
-    />
+    <title>Raja Dhanda | AI infrastructure, projects and writing</title>
+    <meta name="description" content="Raja Dhanda works in AI infrastructure. Explore EyesOff, his on-device privacy project, travel photographs and writing on technology and finance.">
+    <meta name="author" content="Raja Dhanda">
+    <link rel="canonical" href="https://rajadhanda.me/">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Writing by Raja Dhanda">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rajadhanda.me/">
+    <meta property="og:title" content="Raja Dhanda | AI infrastructure, projects and writing">
+    <meta property="og:description" content="Raja Dhanda works in AI infrastructure. Explore EyesOff, his on-device privacy project, travel photographs and writing on technology and finance.">
+    <meta property="og:image" content="https://rajadhanda.me/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://rajadhanda.me/#page",
+          "url": "https://rajadhanda.me/",
+          "name": "Raja Dhanda | AI infrastructure, projects and writing",
+          "description": "Raja Dhanda works in AI infrastructure. Explore EyesOff, his on-device privacy project, travel photographs and writing on technology and finance.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://rajadhanda.me/#website"
+          },
+          "mainEntity": {
+            "@type": "Person",
+            "@id": "https://rajadhanda.me/#raja-dhanda",
+            "name": "Raja Dhanda",
+            "url": "https://rajadhanda.me/",
+            "description": "Technology optimist working in AI infrastructure.",
+            "image": "https://rajadhanda.me/assets/images/profile.webp",
+            "sameAs": [
+              "https://www.linkedin.com/in/ramendra-raja-dhanda/",
+              "https://www.instagram.com/decodedbyraja/",
+              "https://www.tiktok.com/@decodedbyraja",
+              "https://www.youtube.com/@decodedbyraja",
+              "https://substack.com/@rajadhanda"
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rajadhanda.me/#website",
+          "url": "https://rajadhanda.me/",
+          "name": "Raja Dhanda",
+          "publisher": {
+            "@id": "https://rajadhanda.me/#raja-dhanda"
+          }
+        }
+      ]
+    }
+    </script>
     <link
       rel="icon"
       type="image/png"
@@ -28,18 +76,6 @@
       rel="apple-touch-icon"
       href="/assets/icons/favicons/apple-touch-icon.png"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rajadhanda.me/" />
-    <meta property="og:title" content="Raja Dhanda" />
-    <meta
-      property="og:description"
-      content="Technology optimist working in AI infrastructure. Learning and building, always happy to chat!"
-    />
-    <meta
-      property="og:image"
-      content="https://rajadhanda.me/assets/images/og-image.jpg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
     <noscript
       ><style>
         .carousel-controls {
@@ -61,6 +97,8 @@
             <img
               class="masthead-portrait"
               src="/assets/images/profile.webp"
+              srcset="/assets/images/profile-180.webp 180w, /assets/images/profile.webp 420w"
+              sizes="(max-width: 700px) 56px, 88px"
               alt="Raja Dhanda"
               width="140"
               height="161"
@@ -142,7 +180,6 @@
         <section class="eyesoff-hero" aria-labelledby="eyesoff-title">
           <a
             class="edition-eyesoff interactive-eye-link"
-
             href="https://eyesoff.app"
             target="_blank"
             rel="noopener noreferrer"
@@ -200,6 +237,7 @@
                   aria-label="Browse photographs: yasaka pagoda, gion, kyoto"
                 >
                   <picture>
+                    <source type="image/avif" media="(max-width: 430px) and (max-resolution: 2dppx)" srcset="/assets/images/previews/IMG_4887-400.avif" />
                     <source type="image/avif" media="(max-width: 700px) and (max-resolution: 2dppx)" srcset="/assets/images/previews/IMG_4887-640.avif" />
                     <source type="image/avif" srcset="/assets/images/previews/IMG_4887-1100.avif" />
                     <source media="(max-width: 700px) and (max-resolution: 2dppx)" srcset="/assets/images/previews/IMG_4887-640.webp" />
@@ -925,6 +963,11 @@ while working as hard as you can on something you enjoy</p></a>
         </div>
     </main>
     <footer class="edition-footer">
+      <nav class="site-links" aria-label="Explore">
+        <a href="/projects/">Projects</a>
+        <a href="/photographs/">Photographs</a>
+        <a href="/blog/">Writing</a>
+      </nav>
       <div class="footer-interests" aria-label="Other interests"><a href="mailto:hello@rajadhanda.me?subject=Coffee" aria-label="Coffee" title="Coffee"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#mug-hot"/></svg></a><a href="mailto:hello@rajadhanda.me?subject=Quantum%20computing" aria-label="Quantum computing" title="Quantum computing"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#microchip"/></svg></a><a href="mailto:hello@rajadhanda.me?subject=Football" aria-label="Football" title="Football"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#futbol"/></svg></a><a href="/paddock/" aria-label="Formula 1" title="Formula 1"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#flag-checkered"/></svg></a></div>
       <a
         class="footer-chat"
