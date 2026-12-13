@@ -26,8 +26,28 @@
       document.removeEventListener("focusin", finishTyping);
       document.body.classList.remove("edition-intro-pending");
 
-      if (!event) document.body.classList.add("edition-entering");
-      introFinished();
+      if (event) {
+        introFinished();
+        return;
+      }
+      document.body.classList.add("edition-entering");
+      const lead = document.querySelector(".edition-lead");
+      lead.addEventListener("animationend", finishIntro);
+      reducedMotion.addEventListener("change", finishIntro, { once: true });
+      document.addEventListener("visibilitychange", finishIntro, { once: true });
+      document.addEventListener("focusin", finishIntro, { once: true });
+      timer = setTimeout(finishIntro, 1050);
+
+      function finishIntro(event) {
+        if (event?.type === "animationend" && event.target !== lead) return;
+        clearTimeout(timer);
+        document.body.classList.remove("edition-entering");
+        lead.removeEventListener("animationend", finishIntro);
+        reducedMotion.removeEventListener("change", finishIntro);
+        document.removeEventListener("visibilitychange", finishIntro);
+        document.removeEventListener("focusin", finishIntro);
+        introFinished();
+      }
     }
 
     function typeNext() {
@@ -444,9 +464,9 @@
         if (reducedMotion.matches || notes.contains(document.activeElement)) return;
         const cards = [...notes.querySelectorAll(".front-note")];
         const animations = cards.map((card, i) => card.animate([
-          { translate: "0 -6px", scale: "0.98" },
-          { translate: "0 2px", scale: "1", offset: 0.8 },
-          { translate: "0 0", scale: "1" },
+          { opacity: 0, translate: "0 -11px", scale: "0.97" },
+          { opacity: 1, translate: "0 2px", scale: "1", offset: 0.8 },
+          { opacity: 1, translate: "0 0", scale: "1" },
         ], { duration: 310, delay: i * 105, fill: "backwards", easing: "ease-out" }));
         function unbind() {
           notes.removeEventListener("focusin", skipPinning);
