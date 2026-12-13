@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://rajadhanda.me/"
-PRIVATE = {"paddock/", "blog/sample-post.html"}
+PRIVATE = {"paddock/"}
 
 
 class Page(HTMLParser):
@@ -105,13 +105,15 @@ class Discovery(unittest.TestCase):
                 if link in self.public and link not in reached:
                     reached.add(link)
                     pending.append(link)
-        self.assertEqual(reached, self.public)
+        # Legacy indexes still serve bookmarks and remain in the sitemap.
+        self.assertEqual(self.public - reached, {BASE + "blog/", BASE + "projects/"})
 
     def test_feed(self):
         entries = ET.parse(ROOT / "feed.xml").findall("{*}entry")
         posts = {url for url in self.public if self.pages[url].graph[0]["@type"] == "BlogPosting"}
         self.assertEqual({entry.findtext("{*}id") for entry in entries}, posts)
         for url in posts:
+            self.assertTrue(self.pages[BASE].find("a", href=urlsplit(url).path))
             post = self.pages[url].graph[0]
             self.assertEqual(post["author"]["url"], BASE)
             self.assertTrue(self.pages[url].find("time", datetime=post["datePublished"]))

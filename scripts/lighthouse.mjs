@@ -6,9 +6,9 @@ import { resolve } from "node:path";
 const pages = [
   "/", "/projects/", "/photographs/", "/blog/",
   "/blog/this-website-was-vibe-coded.html", "/blog/quantum-computing-hsbc-ibm.html",
-  "/paddock/", "/blog/sample-post.html",
+  "/paddock/",
 ];
-const noIndex = new Set(["/paddock/", "/blog/sample-post.html"]);
+const noIndex = new Set(["/paddock/"]);
 const thresholds = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
 const reports = resolve(process.env.RUNNER_TEMP || "work", "lighthouse");
 mkdirSync(reports, { recursive: true });
