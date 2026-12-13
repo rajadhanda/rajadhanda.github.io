@@ -1,0 +1,41 @@
+name: Site quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'blog/notes.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check scripts, sitemap, feed and local assets
+        run: |
+          for script in assets/js/*.js scripts/*.mjs; do node --check "$script"; done
+          python3 -m unittest discover -s tests
+      - name: Audit the eight pages
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -sf http://127.0.0.1:4173/ >/dev/null
+          export CHROME_PATH="$(command -v google-chrome)"
+          npm exec --yes --package=lighthouse@13.8.0 -- node scripts/lighthouse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-lighthouse
+          path: ${{ runner.temp }}/lighthouse/*.json
+          retention-days: 7
