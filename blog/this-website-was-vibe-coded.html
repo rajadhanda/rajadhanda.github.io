@@ -37,8 +37,8 @@
   <style>
     /* Blog palette overrides (teal/navy on the shared tokens) */
     :root{
-      --fg:#0A2540; --fg-light:#2A4A60; --muted:#5A7A90;
-      --accent:#2CA58D; --accent-soft:#E8F8F5;
+      --fg:#0A2540; --fg-light:#2A4A60; --muted:#547287;
+      --accent:#1B7968; --accent-soft:#E8F8F5;
 
       --blog-bg:var(--bg); --blog-card-bg:rgba(255,255,255,0.9);
       --blog-accent:var(--accent); --blog-text:var(--fg);
@@ -46,7 +46,7 @@
     }
 
     [data-theme="midnight"]{
-      --fg:#E8ECF4; --fg-light:#b8c5d9; --muted:#7a8ca8;
+      --fg:#E8ECF4; --fg-light:#b8c5d9; --muted:#9caec6;
       --accent:#00A896; --accent-soft:#141b33;
 
       --blog-bg:#0f1524; --blog-card-bg:rgba(26,30,47,0.6);
@@ -57,8 +57,8 @@
     body{background:var(--blog-bg); overflow-x:hidden}
     .nav-back,.theme-toggle{border-color:var(--blog-border)}
   </style>
-  <link rel="stylesheet" href="/assets/css/article.css">
-  <script src="/assets/js/article.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/article.css?v=icons">
+  <script src="/assets/js/article.js?v=icons" defer></script>
 </head>
 <body>
   <!-- Reading Progress -->
@@ -66,13 +66,13 @@
 
   <!-- Theme Toggle Button -->
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle midnight mode">
-    <svg class="icon icon-moon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#moon"/></svg>
-    <svg class="icon icon-sun" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#sun"/></svg>
+    <svg class="icon icon-moon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#moon"/></svg>
+    <svg class="icon icon-sun" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#sun"/></svg>
   </button>
 
   <!-- Navigation -->
   <a href="/" class="nav-back" aria-label="Back to home">
-    <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#house"/></svg>
+    <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#house"/></svg>
   </a>
 
   <!-- Floating Elements -->
@@ -81,12 +81,13 @@
   <div class="floating-element">◈</div>
 
   <!-- Article -->
+  <main>
   <article class="article-container">
     <header class="article-header">
       <h1>This website was vibe coded</h1>
       <div class="article-meta">
-        <span class="date"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#calendar"/></svg> Nov 23, 2025</span>
-        <span class="read-time"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#clock"/></svg> ~3 min read</span>
+        <span class="date"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#calendar"/></svg> Nov 23, 2025</span>
+        <span class="read-time"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#clock"/></svg> ~3 min read</span>
       </div>
     </header>
 
@@ -115,10 +116,11 @@
       </figure>
     </div>
   </article>
+  </main>
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
-    <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=2#arrow-up"/></svg>
+    <svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#arrow-up"/></svg>
   </button>
 </body>
 </html>

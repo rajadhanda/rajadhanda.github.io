@@ -22,6 +22,7 @@
   padding-top:80px; /* Space for fixed buttons */
 }
 .article-meta{
+  flex-wrap:wrap;
   display:flex; align-items:center; justify-content:center; gap:24px;
   font-size:1rem; color:var(--blog-meta); margin-bottom:20px;
   opacity:0; transform:translateY(20px);
@@ -30,6 +31,7 @@
 .article-meta .date, .article-meta .read-time{
   display:flex; align-items:center; gap:8px;
 }
+.article-meta a{color:inherit; text-underline-offset:3px}
 .article-tags{
   display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
   opacity:0; transform:translateY(20px);
@@ -132,7 +134,7 @@
   z-index:1000;
 }
 .toc.visible{opacity:1; visibility:visible}
-.toc h4{
+.toc h2{
   margin:0 0 12px 0; font-size:0.9rem; color:var(--blog-accent);
   font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
 }
@@ -161,10 +163,10 @@
   display:grid; place-items:center; text-decoration:none; color:var(--fg);
   transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease), color .3s var(--ease); box-shadow:var(--shadow-soft);
 }
-.share-btn i{
+.share-btn .icon{
   transition:transform .4s var(--ease-back), color .3s var(--ease);
 }
-.share-btn:hover i{
+.share-btn:hover .icon{
   transform:rotate(15deg);
 }
 .share-btn:hover{
@@ -182,10 +184,10 @@
   opacity:0; visibility:hidden; z-index:1000;
   cursor:pointer;
 }
-.scroll-to-top :is(.icon, i){
+.scroll-to-top .icon{
   transition:transform .4s var(--ease-back), color .3s var(--ease);
 }
-.scroll-to-top:hover :is(.icon, i){
+.scroll-to-top:hover .icon{
   transform:rotate(15deg);
 }
 .scroll-to-top.visible{

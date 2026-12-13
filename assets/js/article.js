@@ -60,22 +60,25 @@
   }
 
   const copy = document.querySelector('.share-btn[aria-label="Copy link"]');
-  const icon = copy?.querySelector("i");
-  const originalClass = icon?.className;
+  const icon = copy?.querySelector("use");
+  const originalIcon = icon?.getAttribute("href");
+  const pageURL = document.querySelector('link[rel="canonical"]')?.href || location.href;
   let resetIcon;
   copy?.addEventListener("click", async (event) => {
     event.preventDefault();
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(pageURL);
     } catch {
-      window.prompt("Copy this link", location.href);
+      window.prompt("Copy this link", pageURL);
       return;
     }
     if (!icon) return;
     clearTimeout(resetIcon);
-    icon.className = "fa-solid fa-check";
+    icon.setAttribute("href", originalIcon.replace("#link", "#check"));
+    copy.setAttribute("aria-label", "Link copied");
     resetIcon = setTimeout(() => {
-      icon.className = originalClass;
+      icon.setAttribute("href", originalIcon);
+      copy.setAttribute("aria-label", "Copy link");
     }, 2000);
   });
 })();

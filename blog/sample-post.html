@@ -13,18 +13,13 @@
   <!-- Type -->
   <link rel="stylesheet" href="/assets/css/fonts.css">
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer"/>
-
-  <!-- Prism.js for syntax highlighting -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-
   <style>
+    .icon{display:inline-block; width:1em; height:1em; fill:currentColor; vertical-align:-.125em}
+    button.share-btn{font:inherit; cursor:pointer}
+
     :root{
-      --bg:#FFF8F0; --fg:#0A2540; --fg-light:#2A4A60; --muted:#5A7A90;
-      --accent:#2CA58D; --accent-soft:#E8F8F5;
+      --bg:#FFF8F0; --fg:#0A2540; --fg-light:#2A4A60; --muted:#547287;
+      --accent:#1B7968; --accent-soft:#E8F8F5;
       --border:#e8e8e8; --border-hover:#d4d4d4;
       --maxw:880px; --menu-w:420px;
       --ease:cubic-bezier(.16,1,.3,1);
@@ -47,7 +42,7 @@
     
     /* Midnight Mode */
     [data-theme="midnight"]{
-      --bg:#0a0e27; --fg:#E8ECF4; --fg-light:#b8c5d9; --muted:#7a8ca8;
+      --bg:#0a0e27; --fg:#E8ECF4; --fg-light:#b8c5d9; --muted:#9caec6;
       --accent:#00A896; --accent-soft:#141b33;
       --border:#1a2340; --border-hover:#243155;
       --shadow-soft:0 2px 20px rgba(0,0,0,.3);
@@ -68,8 +63,8 @@
       text-decoration:none; color:var(--fg);
     }
     .nav-back:hover{transform:scale(1.05) translateY(-1px); border-color:var(--border-hover); box-shadow:var(--shadow-medium)}
-    .nav-back i{font-size:18px; transition:transform .4s var(--ease-back), opacity .3s var(--ease);}
-    .nav-back:hover i{transform:rotate(15deg)}
+    .nav-back .icon{font-size:18px; transition:transform .4s var(--ease-back), opacity .3s var(--ease);}
+    .nav-back:hover .icon{transform:rotate(15deg)}
 
     /* Reading Progress */
     .reading-progress{
@@ -140,7 +135,7 @@
     }
     .article-content code{
       background:var(--accent-soft); color:var(--accent);
-      padding:2px 8px; border-radius:4px; font-family:'Inter',monospace;
+      padding:2px 8px; border-radius:4px; font-family:ui-monospace,monospace;
       font-size:0.9em;
     }
     .article-content pre{
@@ -151,6 +146,11 @@
       background:none; padding:0; color:var(--fg);
     }
 
+    .article-content pre .keyword{color:#7c357c; font-weight:600}
+    .article-content pre .comment{color:#475c5b; font-style:italic}
+    [data-theme="midnight"] pre .keyword{color:#f5b9f5}
+    [data-theme="midnight"] pre .comment{color:#bccfcc}
+
     /* Table of Contents */
     .toc{
       position:fixed; top:50%; right:40px; transform:translateY(-50%);
@@ -160,7 +160,7 @@
       z-index:1000;
     }
     .toc.visible{opacity:1; visibility:visible}
-    .toc h4{
+    .toc h2{
       margin:0 0 12px 0; font-size:0.9rem; color:var(--blog-accent);
       font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
     }
@@ -189,10 +189,10 @@
       display:grid; place-items:center; text-decoration:none; color:var(--fg);
       transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease), color .3s var(--ease); box-shadow:var(--shadow-soft);
     }
-    .share-btn i{
+    .share-btn .icon{
       transition:transform .4s var(--ease-back), color .3s var(--ease);
     }
-    .share-btn:hover i{
+    .share-btn:hover .icon{
       transform:rotate(15deg);
     }
     .share-btn:hover{
@@ -229,7 +229,7 @@
       .share-buttons{bottom:20px; right:20px}
     }
   </style>
-  <script src="/assets/js/article.js" defer></script>
+  <script src="/assets/js/article.js?v=icons" defer></script>
 </head>
 <body>
   <!-- Reading Progress -->
@@ -237,7 +237,7 @@
 
   <!-- Navigation -->
   <a href="/blog/" class="nav-back" aria-label="Back to blog">
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <svg class="icon icon-chevron-left" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#chevron-left"/></svg>
   </a>
 
   <!-- Floating Elements -->
@@ -246,12 +246,13 @@
   <div class="floating-element">◈</div>
 
   <!-- Article -->
+  <main>
   <article class="article-container">
     <header class="article-header">
       <h1>Building with Intention</h1>
       <div class="article-meta">
-        <span class="date"><i class="fa-solid fa-calendar"></i> Dec 10, 2024</span>
-        <span class="read-time"><i class="fa-solid fa-clock"></i> 7 min read</span>
+        <span class="date"><svg class="icon icon-calendar" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#calendar"/></svg> Dec 10, 2024</span>
+        <span class="read-time"><svg class="icon icon-clock" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#clock"/></svg> 7 min read</span>
       </div>
       <div class="article-tags">
         <span class="tag">Technology</span>
@@ -289,15 +290,15 @@
       <p>Here's a simple example. Which of these functions is more intentional?</p>
 
       <pre><code class="language-javascript">
-// Option 1: Functional but unclear
-function calc(a, b, c) {
-  return a * b + c;
+<span class="comment">// Option 1: Functional but unclear</span>
+<span class="keyword">function</span> calc(a, b, c) {
+  <span class="keyword">return</span> a * b + c;
 }
 
-// Option 2: Intentional and communicative
-function calculateTotalPrice(basePrice, taxRate, shippingCost) {
-  const subtotal = basePrice * (1 + taxRate);
-  return subtotal + shippingCost;
+<span class="comment">// Option 2: Intentional and communicative</span>
+<span class="keyword">function</span> calculateTotalPrice(basePrice, taxRate, shippingCost) {
+  <span class="keyword">const</span> subtotal = basePrice * (1 + taxRate);
+  <span class="keyword">return</span> subtotal + shippingCost;
 }
       </code></pre>
 
@@ -320,10 +321,11 @@ function calculateTotalPrice(basePrice, taxRate, shippingCost) {
       <p>The answers to these questions might just change how you approach your next project.</p>
     </div>
   </article>
+  </main>
 
   <!-- Table of Contents -->
   <nav class="toc" id="toc">
-    <h4>Contents</h4>
+    <h2>Contents</h2>
     <ul>
       <li><a href="#the-weight-of-design-decisions">The Weight of Design Decisions</a></li>
       <li><a href="#code-as-communication">Code as Communication</a></li>
@@ -334,15 +336,15 @@ function calculateTotalPrice(basePrice, taxRate, shippingCost) {
 
   <!-- Share Buttons -->
   <div class="share-buttons" id="shareButtons">
-    <a href="#" class="share-btn" aria-label="Share on Twitter">
-      <i class="fa-brands fa-twitter"></i>
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frajadhanda.me%2Fblog%2Fsample-post.html" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on Twitter">
+      <svg class="icon icon-share-x" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#share-x"/></svg>
     </a>
-    <a href="#" class="share-btn" aria-label="Share on LinkedIn">
-      <i class="fa-brands fa-linkedin"></i>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frajadhanda.me%2Fblog%2Fsample-post.html" target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Share on LinkedIn">
+      <svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#linkedin"/></svg>
     </a>
-    <a href="#" class="share-btn" aria-label="Copy link">
-      <i class="fa-solid fa-link"></i>
-    </a>
+    <button type="button" class="share-btn" aria-label="Copy link">
+      <svg class="icon icon-link" aria-hidden="true"><use href="/assets/icons/sprite.svg?v=3#link"/></svg>
+    </button>
   </div>
 </body>
 </html>
