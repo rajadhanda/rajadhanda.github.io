@@ -71,6 +71,17 @@ class Discovery(unittest.TestCase):
                 self.assertEqual(page.find("meta", name="description")[0]["content"],
                                  page.graph[0]["description"])
 
+    def test_x_profile_and_card_attribution(self):
+        home = self.pages[BASE]
+        profile = "https://x.com/rajadhanda1"
+        self.assertTrue(home.find("a", href=profile))
+        self.assertIn(profile, home.graph[0]["mainEntity"]["sameAs"])
+        for url in self.public:
+            with self.subTest(url=url):
+                for field in ("twitter:site", "twitter:creator"):
+                    tags = self.pages[url].find("meta", name=field)
+                    self.assertEqual([tag["content"] for tag in tags], ["@rajadhanda1"])
+
     def test_reachable_from_home(self):
         reached = {BASE}
         pending = [BASE]
